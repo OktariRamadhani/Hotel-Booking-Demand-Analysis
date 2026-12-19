@@ -1,4 +1,5 @@
 
+from pathlib import Path
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -35,7 +36,7 @@ st.caption("Proyek Analisis Data | Oktari Ramadhani")
 
 @st.cache_data
 def load_data():
-    return pd.read_csv("hotel_bookings.csv")
+    return pd.read_csv(Path(__file__).parent / "hotel_bookings.csv")
 
 df = load_data()
 
