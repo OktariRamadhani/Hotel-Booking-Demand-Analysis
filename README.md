@@ -6,7 +6,7 @@
 Proyek ini menganalisis data pemesanan hotel dengan pendekatan Exploratory Data Analysis (EDA) untuk memahami pola pemesanan, faktor-faktor yang berkaitan dengan pembatalan reservasi, serta pola permintaan dan harga kamar. Machine Learning (Random Forest) digunakan sebagai analisis lanjutan untuk memverifikasi temuan EDA.
 
 ## Link
-- Dashboard Streamlit: 
+- Dashboard Streamlit: https://hotel-booking-demand-analysis-q87ovf9vddejjdduyscvgj.streamlit.app/
 - Notebook analisis: [ML_Oktari_Ramadhani.ipynb](ML_Oktari_Ramadhani.ipynb)
 
 ## Dataset
