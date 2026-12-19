@@ -1,16 +1,37 @@
 # Hotel Booking Demand Analysis
 
+**Nama:** Oktari Ramadhani
+
 ## Deskripsi Proyek
-Proyek ini bertujuan untuk menganalisis data pemesanan hotel menggunakan pendekatan Data Mining dan Machine Learning. Analisis dilakukan untuk memahami pola pemesanan, faktor-faktor yang berkaitan dengan pembatalan reservasi, serta membangun model prediksi pembatalan hotel.
+Proyek ini menganalisis data pemesanan hotel dengan pendekatan Exploratory Data Analysis (EDA) untuk memahami pola pemesanan, faktor-faktor yang berkaitan dengan pembatalan reservasi, serta pola permintaan dan harga kamar. Machine Learning (Random Forest) digunakan sebagai analisis lanjutan untuk memverifikasi temuan EDA.
+
+## Link
+- Dashboard Streamlit: 
+- Notebook analisis: [ML_Oktari_Ramadhani.ipynb](ML_Oktari_Ramadhani.ipynb)
 
 ## Dataset
-Dataset yang digunakan adalah Hotel Booking Demand yang berisi informasi pemesanan pada City Hotel dan Resort Hotel.
+Dataset yang digunakan adalah Hotel Booking Demand yang berisi informasi pemesanan pada City Hotel dan Resort Hotel di Portugal (119.390 baris, 32 kolom, periode kedatangan Juli 2015 sampai Agustus 2017).
+
+- Sumber: [Kaggle - Hotel Booking Demand](https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand)
+- Referensi: Antonio, N., de Almeida, A., & Nunes, L. (2019). Hotel booking demand datasets. *Data in Brief, 22*, 41-49.
+
+## Pertanyaan Bisnis
+1. Faktor apa yang paling berkaitan dengan pembatalan booking, dan segmen mana yang paling berisiko tinggi?
+2. Bagaimana pola permintaan dan rata-rata ADR per bulan, dan apa perbedaannya antara City Hotel dan Resort Hotel?
 
 ## Metode yang Digunakan
-- Data Cleaning untuk membersihkan dan mempersiapkan data.
+- Data wrangling: pemeriksaan dan pembersihan data (duplikat, missing value, nilai tidak logis, inkonsistensi kategori). Data berkurang dari 119.390 menjadi 87.209 baris.
 - Exploratory Data Analysis (EDA) untuk memahami karakteristik data.
 - Analisis pola pemesanan dan pembatalan hotel.
-- Random Forest untuk memprediksi kemungkinan pembatalan reservasi.
+- Klasifikasi biner dengan Random Forest untuk memprediksi pembatalan reservasi.
+
+## Temuan Utama
+- Tingkat pembatalan naik seiring lead time: dari sekitar 8% (0-7 hari) menjadi sekitar 41% (lebih dari 365 hari).
+- Segmen Online TA tertinggi (sekitar 35%); City Hotel (30,1%) lebih tinggi daripada Resort Hotel (23,5%).
+- Booking dengan harga (ADR) lebih tinggi lebih sering dibatalkan: 18,8% pada kelompok termurah dan 34,5% pada kelompok termahal.
+- Deposit Non Refund menunjukkan pembatalan 94,7%, tetapi hanya sekitar 1.000 booking dan sekitar 95% berasal dari Portugal, sehingga ditafsirkan hati-hati.
+- Pada 2016, City Hotel memuncak di Agustus, sedangkan Resort Hotel relatif stabil. ADR Resort Hotel sangat musiman (sekitar 47 di Januari hingga sekitar 190 di Agustus).
+- Random Forest: akurasi 77,5% (baseline 72,5%) dan recall kelas batal 52%. Fitur paling berpengaruh: `adr` dan `lead_time`.
 
 ## Teknologi
 - Python
@@ -23,7 +44,7 @@ Dataset yang digunakan adalah Hotel Booking Demand yang berisi informasi pemesan
 
 ## Struktur Folder
 ```text
-ML_Oktari_Ramadhani/
+Hotel-Booking-Demand-Analysis/
 ├── dashboard.py
 ├── hotel_bookings.csv
 ├── ML_Oktari_Ramadhani.ipynb
@@ -46,7 +67,10 @@ pip install -r requirements.txt
 streamlit run dashboard.py
 ```
 
-4. Dashboard akan terbuka melalui browser.
+4. Dashboard akan terbuka melalui browser. Pastikan `hotel_bookings.csv` berada di folder yang sama dengan `dashboard.py`.
 
-## Hasil Proyek
-Proyek ini menghasilkan dashboard interaktif yang menampilkan hasil analisis data pemesanan hotel, visualisasi data, serta evaluasi model Machine Learning menggunakan Random Forest.
+## Keterbatasan
+- Analisis bulanan memakai data 2016 karena hanya tahun itu yang lengkap Januari-Desember.
+- Dataset tidak memiliki ID booking, sehingga sebagian baris duplikat yang dihapus mungkin booking berbeda yang kebetulan identik.
+- Seluruh temuan menunjukkan keterkaitan, bukan hubungan sebab-akibat.
+- Model dievaluasi dengan satu kali pembagian data dan tanpa tuning parameter.
