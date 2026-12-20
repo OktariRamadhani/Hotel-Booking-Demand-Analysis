@@ -66,6 +66,8 @@ pip install -r requirements.txt
 ```bash
 streamlit run dashboard.py
 ```
+<img width="955" height="472" alt="image" src="https://github.com/user-attachments/assets/9b9d2649-037e-4441-a5c9-a15d172b876c" />
+
 
 4. Dashboard akan terbuka melalui browser. Pastikan `hotel_bookings.csv` berada di folder yang sama dengan `dashboard.py`.
 
