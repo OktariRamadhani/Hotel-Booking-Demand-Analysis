@@ -36,8 +36,7 @@ Dataset yang digunakan adalah Hotel Booking Demand yang berisi informasi pemesan
 ## Tampilan Dashboard
 Dashboard dapat diakses melalui link Streamlit di bagian Link.
 
-(<img width="958" height="468" alt="image" src="https://github.com/user-attachments/assets/a230b83e-665b-40dd-ae71-f3ecfb0aad5a" />
-)
+<img width="958" height="468" alt="image" src="https://github.com/user-attachments/assets/a230b83e-665b-40dd-ae71-f3ecfb0aad5a" />
 
 
 ## Teknologi
