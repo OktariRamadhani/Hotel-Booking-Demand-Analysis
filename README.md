@@ -33,6 +33,13 @@ Dataset yang digunakan adalah Hotel Booking Demand yang berisi informasi pemesan
 - Pada 2016, City Hotel memuncak di Agustus, sedangkan Resort Hotel relatif stabil. ADR Resort Hotel sangat musiman (sekitar 47 di Januari hingga sekitar 190 di Agustus).
 - Random Forest: akurasi 77,5% (baseline 72,5%) dan recall kelas batal 52%. Fitur paling berpengaruh: `adr` dan `lead_time`.
 
+## Tampilan Dashboard
+Dashboard dapat diakses melalui link Streamlit di bagian Link.
+
+(<img width="958" height="468" alt="image" src="https://github.com/user-attachments/assets/a230b83e-665b-40dd-ae71-f3ecfb0aad5a" />
+)
+
+
 ## Teknologi
 - Python
 - Pandas
